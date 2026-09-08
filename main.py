@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from github_api_explorer.github_client import get_user
+from github_api_explorer.github_client import get_user, get_user_repos
 
 
 app = FastAPI()
@@ -27,6 +27,10 @@ def read_item(item_id: int, q: str | None = None):
 @app.get("/api/users/{username}")
 def read_user(username: str):
     return get_user(username)
+
+@app.get("/api/users/{username}/repos")
+def read_user_repos(username: str):
+    return get_user_repos(username)
 
 @app.put("/items/{item_id}")
 def update_item(item_id: int, item: Item):
