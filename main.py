@@ -16,9 +16,9 @@ class Item(BaseModel):
 def read_root():
     return {"Hello": "World"}
 
-@app.get("/health/{status}")
-def health_check(status: str):
-    return {"status": status}
+@app.get("/health")
+def health_check():
+    return {"status":"OK"}
 
 @app.get("/items/{item_id}")
 def read_item(item_id: int, q: str | None = None):
